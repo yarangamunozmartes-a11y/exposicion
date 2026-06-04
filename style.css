@@ -1,0 +1,257 @@
+:root {
+            --bg-editor: #131316; 
+            --bg-terminal: #000000; 
+            --code-blue: #38bdf8;
+            --code-green: #22c55e;
+            --code-yellow: #f59e0b;
+            --code-red: #ef4444;
+            --text-white: #ffffff;
+            --text-muted: #52525b;
+            --border-code: 1px solid #27272a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+
+        body {
+            background-color: var(--bg-editor);
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* EFECTO GLITCH EN CASO DE ERROR */
+        .system-glitch {
+            animation: flash 0.2s ease-in-out 2;
+        }
+        @keyframes flash {
+            0%, 100% { background-color: var(--bg-editor); }
+            50% { background-color: #2d0611; }
+        }
+
+        /* PANTALLA DE INGRESO */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #09090b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .welcome-modal {
+            background-color: var(--bg-terminal);
+            border: 2px solid var(--code-blue);
+            box-shadow: 0px 0px 25px rgba(56, 189, 248, 0.15);
+            max-width: 550px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .welcome-modal h2 {
+            color: var(--code-blue);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #27272a;
+            padding-bottom: 10px;
+        }
+
+        .member-list {
+            margin: 20px 0;
+            color: #e4e4e7;
+            line-height: 1.8;
+        }
+
+        .member-list span { color: var(--code-green); }
+
+        .btn-access {
+            background: transparent;
+            color: var(--code-yellow);
+            border: 1px solid var(--code-yellow);
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-access:hover {
+            background: var(--code-yellow);
+            color: #000000;
+        }
+
+        /* CONTENEDOR DE PESTAÑAS (DIAPOSITIVAS) */
+        .main-content {
+            max-width: 850px;
+            width: 100%;
+            display: none;
+        }
+
+        /* Barra superior tipo IDE */
+        .ide-header {
+            background-color: #09090b;
+            border: var(--border-code);
+            padding: 12px 20px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tab-title {
+            color: var(--code-blue);
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .workspace {
+            border: var(--border-code);
+            border-top: none;
+            background-color: #0f0f11;
+            padding: 30px;
+            border-radius: 0 0 8px 8px;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* CONTROL DE VISIBILIDAD DE DIAPOSITIVAS */
+        .slide {
+            display: none; /* Ocultas por defecto */
+        }
+
+        .slide.active {
+            display: block; /* Solo la activa se muestra */
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .speaker-comment {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: var(--code-blue);
+            margin-bottom: 20px;
+        }
+
+        p, li {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #d4d4d8;
+        }
+
+        ul, ol {
+            list-style: none;
+            margin-top: 10px;
+            padding-left: 15px;
+        }
+
+        .keyword { color: #f43f5e; font-weight: bold; }
+        .variable { color: #fb923c; }
+        .string { color: var(--code-green); }
+
+        /* SECCIÓN TRIVIA CONTROLADA */
+        .quiz-container {
+            background-color: var(--bg-terminal);
+            border-left: 4px solid var(--code-yellow);
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .quiz-prompt {
+            color: var(--code-yellow);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-option {
+            background: #18181b;
+            color: #e4e4e7;
+            border: 1px solid #27272a;
+            padding: 12px 15px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .btn-option:hover {
+            border-color: #52525b;
+            background: #202024;
+        }
+
+        .console-log {
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px dashed #27272a;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .log-success { color: var(--code-green); border-color: var(--code-green); }
+        .log-error { color: var(--code-red); border-color: var(--code-red); }
+
+        /* BOTÓN INFERIOR DE ACCIÓN SUCESIVA */
+        .navigation-zone {
+            margin-top: 30px;
+            border-top: 1px solid #27272a;
+            padding-top: 20px;
+            text-align: right;
+        }
+
+        .btn-next {
+            background: #27272a;
+            color: #a1a1aa;
+            border: 1px solid #3f3f46;
+            padding: 12px 30px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: not-allowed;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .btn-next.unlocked {
+            background: transparent;
+            color: var(--code-green);
+            border-color: var(--code-green);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
+        }
+
+        .btn-next.unlocked:hover {
+            background: var(--code-green);
+            color: #000000;
+        }

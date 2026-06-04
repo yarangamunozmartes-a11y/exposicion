@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="root-body">
+
+    <div id="welcome-screen">
+        <div class="welcome-modal">
+            <h2>[SISTEMA]: INITIALIZE_COMPILATION</h2>
+            <div class="member-list">
+                <p><strong>INFRAESTRUCTURA:</strong> <span>Grupo 04</span></p>
+                <p><strong>DEVELOPERS:</strong></p>
+                <p> 🧑‍💻 Angel Gonzales</p>
+                <p> 🧑‍💻 Victor Cabezas</p>
+                <p> 🧑‍💻 Daniela Blanco</p>
+                <p> 👩‍💻 María Yaranga</p>
+                <p> 🧑‍💻 Raul Ccosi</p>
+            </div>
+            <button class="btn-access" onclick="desbloquearSistema()">[ Inicializar Entorno ]</button>
+        </div>
+    </div>
+
+    <div class="main-content" id="editor-interface">
+        <div class="ide-header">
+            <span class="tab-title" id="file-tab-name">src / 01_concepto_general.js</span>
+            <span style="color: var(--code-green); font-size: 0.8rem;" id="progress-indicator">MÓDULO: 1 / 6</span>
+        </div>
+
+        <div class="workspace">
+            
+            <div class="slide active" id="slide-1">
+                <span class="speaker-comment">// Expositor: Angel</span>
+                <h2><span class="keyword">const</span> arquitecturaBase = () => {</h2>
+                <p style="padding-left: 20px;">Es un modelo de diseño de software en el que las tareas se reparten entre proveedores de recursos y demandantes:</p>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li>• <span class="variable">Cliente:</span> Inicia peticiones de servicio en la red.</li>
+                    <li>• <span class="variable">Servidor:</span> Espera, procesa y responde con los datos.</li>
+                </ul>
+                <h2>};</h2>
+
+                <div class="quiz-container">
+                    <p class="quiz-prompt">INPUT_REQUIRED: Responde correctamente para desbloquear el siguiente bloque</p>
+                    <p id="q-text-1">¿Si usas una aplicación móvil en tu cel, qué componente eres?</p>
+                    <div class="options-grid" id="options-1">
+                        <button class="btn-option" onclick="evaluarRespuesta(1, false, '¿Servidor Central? Tu almacenamiento cerebral no da para tanto. Eres un cliente demandando atención. Intentémoslo otra vez.')">A) Servidor Central de Red</button>
+                        <button class="btn-option" onclick="evaluarRespuesta(1, true, '¡Correcto! Eres el cliente pidiendo recursos.')">B) Cliente Activo</button>
+                    </div>
+                    <div id="log-1" class="console-log"></div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide-2">
+                <span class="speaker-comment">// Expositor: Victor</span>
+                <h2><span class="keyword">function</span> ejemploPractico() {</h2>
+                <p style="padding-left: 20px;">Secuencia cuando el cliente digita una dirección URL:</p>
+                <ol style="padding-left: 40px; margin-top: 10px;">
+                    <li>1. El <span class="variable">Navegador</span> envía una solicitud HTTP.</li>
+                    <li>2. El <span class="variable">Servidor</span> recibe la solicitud de red.</li>
+                    <li>3. El sistema localiza el recurso solicitado.</li>
+                    <li>4. Retorna la respuesta y dibuja la web.</li>
+                </ol>
+                <h2>}</h2>
+
+                <div class="quiz-container">
+                    <p class="quiz-prompt">INPUT_REQUIRED: Validación de atención de la audiencia</p>
+                    <p id="q-text-2">¿Qué ocurre si el servidor no encuentra el archivo solicitado?</p>
+                    <div class="options-grid" id="options-2">
+                        <button class="btn-option" onclick="evaluarRespuesta(2, true, '¡Exacto! Retorna el famoso código de estado HTTP 404.')">A) Lanza un Error 404 (Not Found)</button>
+                        <button class="btn-option" onclick="evaluarRespuesta(2, false, '¿Explotar? Si el hardware explotara por un archivo perdido el internet ya no existiría. Piensa un poco.')">B) El CPU del servidor explota físicamente</button>
+                    </div>
+                    <div id="log-2" class="console-log"></div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide-3">
+                <span class="speaker-comment">// Expositora: Daniela</span>
+                <h2><span class="keyword">class</span> ComponentesYRed {</h2>
+                <p style="padding-left: 20px;">Para conectarse, los equipos usan un medio físico/inalámbrico y <strong>Protocolos</strong>:</p>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li>• <span class="variable">HTTP / HTTPS:</span> Protocolos para transferir páginas web.</li>
+                    <li>• <span class="variable">TCP/IP:</span> Reglas de transporte seguro de paquetes de datos.</li>
+                </ul>
+                <h2>}</h2>
+
+                <div class="quiz-container">
+                    <p class="quiz-prompt">INPUT_REQUIRED: Validación de conocimientos de red</p>
+                    <p id="q-text-3">¿Qué es un protocolo en palabras sencillas?</p>
+                    <div class="options-grid" id="options-3">
+                        <button class="btn-option" onclick="evaluarRespuesta(3, false, '¿Ropa? Te pasaste de logística a la Matrix. Intenta de nuevo.')">A) Reglas de etiqueta para vestir en el DataCenter</button>
+                        <button class="btn-option" onclick="evaluarRespuesta(3, true, '¡Correcto! Son las reglas obligatorias para que las computadoras se entiendan.')">B) El conjunto de reglas para que los equipos hablen el mismo idioma</button>
+                    </div>
+                    <div id="log-3" class="console-log"></div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide-4">
+                <span class="speaker-comment">// Expositor: Raul Ccosi</span>
+                <h2><span class="keyword">struct</span> ServidorWebAnatomia {</h2>
+                <p style="padding-left: 20px;">Un servidor web trabaja bajo dos dimensiones obligatorias:</p>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li>• <span class="keyword">Hardware:</span> La máquina física, discos duros y CPU en el rack.</li>
+                    <li>• <span class="keyword">Software:</span> El programa lógico que atiende las solicitudes (Apache, Nginx).</li>
+                </ul>
+                <h2>};</h2>
+
+                <div class="terminal-zone">
+                    <div class="quiz-container">
+                        <p class="quiz-prompt">INPUT_REQUIRED: Control de arquitectura lógica</p>
+                        <p id="q-text-4">Un programa como Apache o Node.js montado en un servidor es:</p>
+                        <div class="options-grid" id="options-4">
+                            <button class="btn-option" onclick="evaluarRespuesta(4, true, '¡Efectivamente! Es la capa lógica, es decir, Software.')">A) Software de Servidor</button>
+                            <button class="btn-option" onclick="evaluarRespuesta(4, false, 'Error. Confundiste código de programación con cables y fierros. Revisa la teoría.')">B) Hardware de Red</button>
+                        </div>
+                        <div id="log-4" class="console-log"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide-5">
+                <span class="speaker-comment">// Expositora: María Yaranga</span>
+                <h2><span class="keyword">class</span> FlujoComunicacionProduccion {</h2>
+                <p style="padding-left: 20px; color: var(--code-blue);">// El ciclo real de 4 pasos de la información:</p>
+                <ul style="padding-left: 20px; margin-top: 10px; line-height: 1.8;">
+                    <li>1. 👤 <span class="variable">Usuario:</span> Genera una interacción o petición de datos en la pantalla.</li>
+                    <li>2. 🌐 <span class="variable">Navegador:</span> Traduce la acción y envía la solicitud HTTP por la red.</li>
+                    <li>3. 🖥️ <span class="variable">Servidor Web:</span> Recibe la orden, procesa la lógica del negocio.</li>
+                    <li>4. 🗄️ <span class="variable">Base de Datos:</span> Almacena, busca y le entrega la información al servidor.</li>
+                </ul>
+                <h2>}</h2>
+
+                <div class="quiz-container">
+                    <p class="quiz-prompt">INPUT_REQUIRED: Validación del flujo crítico del sistema</p>
+                    <p id="q-text-5">¿Cuál es el orden secuencial correcto por donde viajan los datos?</p>
+                    <div class="options-group" id="options-5">
+                        <button class="btn-option" onclick="evaluarRespuesta(5, false, '¡Pésimo! ¿Cómo va a responder la Base de Datos antes de que el usuario haga clic? Revisa el mapa.')">A) Base de Datos ➡️ Servidor Web ➡️ Navegador ➡️ Usuario</button>
+                        <button class="btn-option" onclick="evaluarRespuesta(5, true, '¡Espectacular! Ese es el camino exacto de la arquitectura web.')">B) Usuario ➡️ Navegador ➡️ Servidor Web ➡️ Base de Datos</button>
+                    </div>
+                    <div id="log-5" class="console-log"></div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide-6">
+                <span class="speaker-comment">// Fuentes oficiales de Ingeniería: María Yaranga</span>
+                <h2><span class="keyword">const</span> bibliografiaConsultada = [</h2>
+                <p style="padding-left: 40px;">📂 <span class="string">"MDN Web Docs - How the Web Works"</span>,</p>
+                <p style="padding-left: 40px;">📂 <span class="string">"MDN Web Docs - ¿Qué es un Servidor Web?"</span>,</p>
+                <p style="padding-left: 40px;">📂 <span class="string">"IBM - Servidor Web vs Servidor de Aplicaciones"</span>,</p>
+                <p style="padding-left: 40px;">📂 <span class="string">"Arsys - Arquitectura Cliente Servidor"</span></p>
+                <h2>];</h2>
+                
+                <div style="margin-top: 25px; border-top: 1px dashed #27272a; padding-top: 20px; text-align: center;">
+                    <p style="color: var(--code-yellow); font-weight: bold; font-size: 1.1rem; margin-bottom: 10px;">
+                        "El mal software de una persona es el trabajo fijo de otra. - Anónimo"
+                    </p>
+                    <p style="color: var(--code-green); font-size: 1.2rem; font-weight: bold;">>>> [SYSTEM]: ¡GRACIAS!</p>
+                </div>
+            </div>
+
+            <div class="navigation-zone" id="nav-zone">
+                <button class="btn-next" id="next-trigger" onclick="avanzarPestaña()">Siguiente Tema ➡️</button>
+            </div>
+
+        </div>
+    </div>
+    <script src="scrip.js"></script>
+</body>
+</html>
